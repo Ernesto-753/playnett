@@ -15,6 +15,8 @@ const publico = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..",
 
 export function crearApp() {
     const app = express();
+    // En Vercel la app está detrás de un proxy: así req.protocol es "https" (enlaces de los correos)
+    app.set("trust proxy", 1);
 
     app.use(express.json({ limit: "1mb" })); // 1 MB para poder subir la foto de perfil
     app.use(cookieParser());
