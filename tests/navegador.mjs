@@ -310,7 +310,7 @@ await caso("11 · Perfil y configuración", async () => {
     await page.fill(".perfil input[name=apodo]", "LunaGamer"); await sleep(700);
     ok((await page.textContent(".perfil")).includes("ya está en uso"), "valida nombre de usuario ocupado");
     await page.fill(".perfil input[name=apodo]", nuevo);
-    await page.setInputFiles(".perfil input[type=file]", `${PROYECTO}/img/HollowKnight.jpg`); await sleep(600);
+    await page.setInputFiles(".perfil input[type=file]", `${PROYECTO}/public/img/HollowKnight.jpg`); await sleep(600);
     await page.click(".perfil button:has-text('Guardar cambios')"); await sleep(1000);
     ok((await page.textContent("#nombre_usuario")) === nuevo && await page.locator("#avatar_header img").count() === 1, "cambiar nombre de usuario y foto de perfil");
     await page.fill("input[name=actual]", "Mala123!"); await page.fill("input[name=nueva]", "Otra789$"); await page.fill("input[name=confirmar]", "Otra789$");

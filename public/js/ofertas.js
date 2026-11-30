@@ -2,10 +2,14 @@
 const selectCategoriaOfertas = document.getElementById("ofertas_categoria");
 const selectOrdenOfertas = document.getElementById("ofertas_orden");
 
+let peticionOfertas = 0; // solo se pinta la respuesta de la última petición
+
 async function cargarOfertas() {
+    const numero = ++peticionOfertas;
     // Las categorías con el número de juegos en oferta
     try {
         const { total, categorias } = await api("/api/videojuegos/categorias?oferta=1");
+        if (numero !== peticionOfertas) return;
         const elegida = selectCategoriaOfertas.value;
         selectCategoriaOfertas.replaceChildren(
             el("option", { value: "", textContent: `Todas (${total})` }),
@@ -17,6 +21,7 @@ async function cargarOfertas() {
     if (selectCategoriaOfertas.value) params.set("categoria", selectCategoriaOfertas.value);
     try {
         const datos = await api(`/api/videojuegos?${params}`);
+        if (numero !== peticionOfertas) return;
         document.getElementById("grid_ofertas").replaceChildren(...datos.juegos.map((j) => crearTarjeta(j, { mostrarFinOferta: true })));
         document.getElementById("ofertas_vacio").hidden = datos.juegos.length > 0;
         document.getElementById("ofertas_total").textContent = `${datos.total} juego${datos.total === 1 ? "" : "s"} con descuento`;

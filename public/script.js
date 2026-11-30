@@ -273,7 +273,11 @@ function pintarPaginacion({ pagina, paginas, total }, cantidad) {
         pagina + 1, { deshabilitada: pagina >= paginas, etiqueta: "Página siguiente" }));
 }
 
+// Si se cambian dos filtros seguidos, solo cuenta la respuesta de la última petición
+let peticionCatalogo = 0;
+
 async function cargarCatalogo() {
+    const numero = ++peticionCatalogo;
     const params = new URLSearchParams({ orden: filtros.orden, pagina: filtros.pagina, limite: POR_PAGINA });
     if (filtros.q) params.set("q", filtros.q);
     if (filtros.categoria) params.set("categoria", filtros.categoria);
@@ -282,6 +286,7 @@ async function cargarCatalogo() {
 
     try {
         const datos = await api(`/api/videojuegos?${params}`);
+        if (numero !== peticionCatalogo) return; // llegó tarde: ya hay una búsqueda más nueva
         grid.replaceChildren(...datos.juegos.map((j) => crearTarjeta(j)));
         // Mostrar mensaje «Sin resultados»
         sinResultados.hidden = datos.juegos.length > 0;
@@ -292,6 +297,7 @@ async function cargarCatalogo() {
             filtros.q ? `Resultados para «${filtros.q}»` : filtros.categoria || "Todos los juegos";
         pintarPaginacion(datos, datos.juegos.length);
     } catch (err) {
+        if (numero !== peticionCatalogo) return;
         grid.replaceChildren();
         sinResultados.hidden = false;
         sinResultados.textContent = "No se pudo cargar el catálogo. ¿Está corriendo el servidor?";

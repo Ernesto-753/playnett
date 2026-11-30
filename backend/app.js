@@ -10,7 +10,8 @@ import comprasRouter from "./routes/compras.js";
 import bibliotecaRouter from "./routes/biblioteca.js";
 import perfilRouter from "./routes/perfil.js";
 
-const raiz = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+// Todo lo que ve el navegador vive en public/ (backend/, node_modules/ y .env nunca se exponen)
+const publico = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "public");
 
 export function crearApp() {
     const app = express();
@@ -29,14 +30,7 @@ export function crearApp() {
     app.use("/api", (req, res) => res.status(404).json({ error: "Ruta no encontrada" }));
 
     // ===== Frontend =====
-    // Solo se sirven los archivos del sitio; backend/, node_modules/ y .env no quedan expuestos.
-    app.use("/img", express.static(path.join(raiz, "img")));
-    app.use("/js", express.static(path.join(raiz, "js")));
-    app.use("/components", express.static(path.join(raiz, "components")));
-    for (const archivo of ["index.html", "script.js", "styles.css"]) {
-        app.get(`/${archivo}`, (req, res) => res.sendFile(path.join(raiz, archivo)));
-    }
-    app.get("/", (req, res) => res.sendFile(path.join(raiz, "index.html")));
+    app.use(express.static(publico));
 
     // ===== Errores =====
     app.use((err, req, res, next) => {
