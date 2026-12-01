@@ -1,0 +1,9 @@
+/* Páginas de privacidad y términos (las pide Google para el inicio de sesión con Google) */
+body { font-family: "Inter", system-ui, sans-serif; background: #0e110f; color: #f2f4f2; line-height: 1.6; margin: 0; }
+main { max-width: 760px; margin: 0 auto; padding: 40px 20px 60px; }
+a { color: #6ad13a; }
+h1 { font-size: 28px; margin-bottom: 4px; }
+h2 { font-size: 18px; margin-top: 28px; }
+.fecha { color: #9aa39c; font-size: 14px; }
+.volver { display: inline-block; margin-bottom: 24px; font-weight: 600; text-decoration: none; }
+ul { padding-left: 20px; }
